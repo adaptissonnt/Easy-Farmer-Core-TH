@@ -6,7 +6,7 @@ import TextPrimary from '../text/TextPrimary';
 import { Box } from '../view/Box';
 import RenderHTML from 'react-native-render-html';
 import TextButton from '../button/TextButton';
-import GeneratedImages from '../../../../assets/GeneratedImages';
+import GeneratedImages from '../../../assets/GeneratedImages';
 
 interface IProps {
     visible: boolean;

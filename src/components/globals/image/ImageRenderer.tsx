@@ -1,7 +1,7 @@
 import React from 'react';
 import { ActivityIndicator, Image, StyleSheet, View } from 'react-native';
 import FastImage, { type ResizeMode } from 'react-native-fast-image';
-import GeneratedImages from '../../../../assets/GeneratedImages';
+import GeneratedImages from '../../../assets/GeneratedImages';
 
 interface Props {
     source?: string | number;

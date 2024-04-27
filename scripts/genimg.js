@@ -28,7 +28,7 @@ const getFileName = (file) => {
     return fileNameMatch && fileNameMatch[1].replace(/[\s-\\+]+/g, '_');
 };
 
-// console.log(argv)
+// console.log(argv);
 const folder = argv.folder || argv.d || argv._[0];
 const match = folder.match(/^(.+\/([^\\/]+))\/?$/);
 // $FlowFixMe
@@ -48,7 +48,7 @@ const template = `/* eslint-disable global-require */\n/**
  * @author {2}
  * @flow
  */
- 
+
 const {0} = {
 {1}
 };
