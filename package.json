@@ -1,6 +1,6 @@
 {
   "name": "@easy-harvest/shared",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Shared modules for Easy Harvest",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
