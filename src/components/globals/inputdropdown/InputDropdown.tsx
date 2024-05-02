@@ -53,6 +53,7 @@ export const InputDropdown = React.memo((props: IProps) => {
                                 icon={'menu-down'}
                                 size={Dimensions.moderateScale(24)}
                                 color={theme.color.onSurfaceVariant}
+                                onPress={openMenu}
                             />
                         }
                         editable={false}
