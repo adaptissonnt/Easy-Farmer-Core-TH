@@ -9,7 +9,7 @@ import {
     type ViewStyle,
 } from 'react-native';
 import { TextInput, type TextInputProps } from 'react-native-paper';
-import { theme } from '../../../theme';
+import { colorPalettes, theme } from '../../../theme';
 import TextPrimary from '../text/TextPrimary';
 
 export interface IProps extends TextInputProps {
@@ -49,7 +49,7 @@ const Input = React.memo((props: IProps) => {
                 style={styles.inputContainer}
                 contentStyle={[styles.input, inputStyle]}
                 outlineStyle={[styles.outlineContainer, outlineStyle]}
-                placeholderTextColor={theme.color.onSurfaceVariant}
+                placeholderTextColor={colorPalettes.neutral['60']}
                 outlineColor={theme.color.outline}
                 activeOutlineColor={theme.color.outline}
                 error={Boolean(errorMessage)}
