@@ -7,7 +7,7 @@ import {
     type StyleProp,
     type ViewStyle,
 } from 'react-native';
-import { Dimensions, theme } from '../../../theme';
+import { Dimensions, colorPalettes, theme } from '../../../theme';
 import { IconButton } from 'react-native-paper';
 import TextPrimary from '../text/TextPrimary';
 
@@ -35,7 +35,7 @@ export const SearchBar = React.memo((props: IProps) => {
                 <TextInput
                     ref={inputRef}
                     underlineColorAndroid={'transparent'}
-                    placeholderTextColor={theme.color.onSurfaceVariant}
+                    placeholderTextColor={colorPalettes.neutral['60']}
                     returnKeyType={'search'}
                     {...rest}
                     style={styles.searchBar}
