@@ -44,7 +44,6 @@ export const CommonModal = React.memo((props: IProps) => {
             isVisible={visible}
             useNativeDriver
             useNativeDriverForBackdrop
-            onDismiss={onClosePress}
             onBackdropPress={onClosePress}
             onBackButtonPress={onClosePress}
         >

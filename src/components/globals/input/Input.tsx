@@ -49,7 +49,7 @@ const Input = React.memo((props: IProps) => {
                 style={styles.inputContainer}
                 contentStyle={[styles.input, inputStyle]}
                 outlineStyle={[styles.outlineContainer, outlineStyle]}
-                placeholderTextColor={colorPalettes.neutral['60']}
+                placeholderTextColor={colorPalettes.neutral['40']}
                 outlineColor={theme.color.outline}
                 activeOutlineColor={theme.color.outline}
                 error={Boolean(errorMessage)}

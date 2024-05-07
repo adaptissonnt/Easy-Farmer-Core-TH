@@ -74,6 +74,7 @@ export interface ITheme {
         fontSizeLarge: number;
         fontSizeExtraLarge: number;
         fontSizeExtraExtraLarge: number;
+        fontSizeExtraExtraExtraLarge: number;
         fontSizeHuge: number;
         fontSizeGiant: number;
     };
