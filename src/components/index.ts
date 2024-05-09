@@ -13,6 +13,7 @@ import {
 import { MenuModal, type IMenuItem } from './globals/modal/MenuModal';
 import { SearchBar } from './globals/search/SearchBar';
 import { CommonModal } from './globals/modal/CommonModal';
+import { AccordionItem } from './globals/accordion';
 
 export {
     Input,
@@ -27,5 +28,6 @@ export {
     MenuModal,
     SearchBar,
     CommonModal,
+    AccordionItem,
 };
 export type { IInputDropdownMenuItem, IMenuItem };
