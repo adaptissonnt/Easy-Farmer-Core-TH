@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from 'react';
-import { TouchableOpacity, StyleSheet, Platform } from 'react-native';
+import { StyleSheet, TouchableOpacity } from 'react-native';
 import { Menu, TextInput } from 'react-native-paper';
-import Input from '../input/Input';
 import { Dimensions, theme } from '../../../theme';
+import Input from '../input/Input';
 
 export interface IInputDropdownMenuItem {
     title: string;
@@ -29,10 +29,7 @@ export const InputDropdown = React.memo((props: IProps) => {
         <Menu
             style={{
                 width: menuWidth,
-                marginTop: Platform.select({
-                    ios: theme.spacing.huge,
-                    android: 0,
-                }),
+                marginTop: 0,
             }}
             contentStyle={styles.content}
             visible={visible}
