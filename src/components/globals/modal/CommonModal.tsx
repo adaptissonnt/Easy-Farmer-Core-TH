@@ -128,6 +128,8 @@ export const CommonModal = React.memo((props: IProps) => {
 const styles = StyleSheet.create({
     modalContainer: {
         margin: 0,
+        padding: 0,
+        flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
     },
