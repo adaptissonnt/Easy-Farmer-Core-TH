@@ -1,8 +1,7 @@
-import { ms } from 'react-native-size-matters';
 import { colorPalettes } from './ColorPalettes';
 import { type ITheme } from './ThemeInterface';
 
-const moderateScale = (size: number) => ms(size);
+const moderateScale = (size: number) => size;
 
 const FontSize = {
     fontSizeVeryVeryTiny: moderateScale(6),

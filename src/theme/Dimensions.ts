@@ -1,5 +1,4 @@
 import { Platform, Dimensions as RNDimensions } from 'react-native';
-import { ms, s, vs } from 'react-native-size-matters';
 
 const width = RNDimensions.get('window').width;
 
@@ -32,9 +31,9 @@ export const Dimensions = {
     navigationvBar: {
         height: Platform.OS === 'ios' ? 64 : 56,
     },
-    moderateScale: ms,
-    scale: s,
-    verticalScale: vs,
+    moderateScale: (size: number) => size,
+    scale: (size: number) => size,
+    verticalScale: (size: number) => size,
     sizeFor: (sizes: IBreakpoints) => {
         switch (phoneType) {
             case 'smallPhone':
