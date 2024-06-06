@@ -14,6 +14,7 @@ import TextPrimary from '../text/TextPrimary';
 export interface IMenuItem {
     icon?: ImageSourcePropType;
     title: string;
+    tintColor?: string;
 }
 
 interface IProps {
@@ -57,6 +58,7 @@ export const MenuModal = React.memo((props: IProps) => {
                                     style={styles.icon}
                                     resizeMode="contain"
                                     source={item.icon}
+                                    tintColor={item.tintColor}
                                 />
                             </View>
                             <TextPrimary style={styles.text}>
