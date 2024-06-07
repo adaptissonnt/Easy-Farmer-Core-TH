@@ -86,6 +86,9 @@ const Input = React.memo((props: IProps) => {
                             )}
                             <RNInput
                                 {...inputProps}
+                                placeholderTextColor={
+                                    colorPalettes.neutral['40']
+                                }
                                 style={[inputProps.style, styles.customInput]}
                             />
                             {right && (
@@ -145,9 +148,8 @@ const styles = StyleSheet.create({
         flex: 1,
         height: '100%',
         paddingHorizontal: 0,
-        // ...theme.textVariants.body1,
-        // textAlign: 'auto',
-        // color: theme.color.onSurface,
+        ...theme.textVariants.body1,
+        color: theme.color.onSurface,
     },
     adornmentContainer: {
         alignItems: 'center',
