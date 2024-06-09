@@ -38,12 +38,14 @@ export const CommonModal = React.memo((props: IProps) => {
         messsageHTML,
         onActionPress,
     } = props;
+
     return (
         <Modal
             style={styles.modalContainer}
             isVisible={visible}
             useNativeDriver
             useNativeDriverForBackdrop
+            deviceHeight={Dimensions.screenHeight()}
             onBackdropPress={onClosePress}
             onBackButtonPress={onClosePress}
         >
