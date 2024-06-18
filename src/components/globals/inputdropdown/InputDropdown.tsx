@@ -75,6 +75,9 @@ export const InputDropdown = React.memo((props: IProps) => {
                         onItemPress(item, index);
                         closeMenu();
                     }}
+                    trailingIcon={
+                        selectedItem?.value === item.value ? 'check' : undefined
+                    }
                 />
             ))}
         </Menu>
