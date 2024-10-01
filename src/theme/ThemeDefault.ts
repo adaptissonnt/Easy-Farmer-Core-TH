@@ -41,7 +41,7 @@ const color = {
     onSurfaceVariant: '#3F4A3E',
     onSurfaceDisabled: '#171D1750',
     onError: colorPalettes.danger['100'],
-    onErrorContainer: colorPalettes.danger['90'],
+    onErrorContainer: colorPalettes.danger['10'],
     onBackground: colorPalettes.neutral['10'],
     outline: '#6F7A6D',
     outlineVariant: '#BECABB',
