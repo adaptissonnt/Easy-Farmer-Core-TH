@@ -16,17 +16,29 @@ interface IProps extends TextInputProps {
     onBackPress?: () => void;
     inputRef?: RefObject<TextInput>;
     textOnly?: boolean;
+    right?: React.ReactNode;
+    left?: React.ReactNode;
 }
 
 export const SearchBar = React.memo((props: IProps) => {
-    const { onBackPress, inputRef, containerStyle, textOnly, ...rest } = props;
+    const {
+        onBackPress,
+        inputRef,
+        containerStyle,
+        textOnly,
+        right,
+        left,
+        ...rest
+    } = props;
     return (
         <View style={[styles.container, containerStyle]}>
-            <IconButton
-                icon={'chevron-left'}
-                size={Dimensions.moderateScale(20)}
-                onPress={onBackPress}
-            />
+            {left || (
+                <IconButton
+                    icon={'chevron-left'}
+                    size={Dimensions.moderateScale(20)}
+                    onPress={onBackPress}
+                />
+            )}
             {textOnly ? (
                 <TextPrimary style={styles.searchBar} {...rest}>
                     {rest.value ?? ''}
@@ -41,13 +53,15 @@ export const SearchBar = React.memo((props: IProps) => {
                     style={styles.searchBar}
                 />
             )}
-            <IconButton
-                icon={'magnify'}
-                size={Dimensions.moderateScale(20)}
-                onPress={() => {
-                    inputRef?.current?.focus();
-                }}
-            />
+            {right || (
+                <IconButton
+                    icon={'magnify'}
+                    size={Dimensions.moderateScale(20)}
+                    onPress={() => {
+                        inputRef?.current?.focus();
+                    }}
+                />
+            )}
         </View>
     );
 });
