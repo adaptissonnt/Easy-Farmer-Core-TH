@@ -32,7 +32,7 @@ export const SearchBar = React.memo((props: IProps) => {
     } = props;
     return (
         <View style={[styles.container, containerStyle]}>
-            {left || (
+            {left ?? (
                 <IconButton
                     icon={'chevron-left'}
                     size={Dimensions.moderateScale(20)}
@@ -53,7 +53,7 @@ export const SearchBar = React.memo((props: IProps) => {
                     style={styles.searchBar}
                 />
             )}
-            {right || (
+            {right ?? (
                 <IconButton
                     icon={'magnify'}
                     size={Dimensions.moderateScale(20)}
