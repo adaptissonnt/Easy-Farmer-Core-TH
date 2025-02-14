@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-    ActivityIndicator,
-    Image,
-    ImageURISource,
-    StyleSheet,
-    View,
-} from 'react-native';
+import { ActivityIndicator, Image, StyleSheet, View } from 'react-native';
 import FastImage, { type ResizeMode } from 'react-native-fast-image';
 import GeneratedImages from '../../../assets/GeneratedImages';
 
@@ -14,7 +8,7 @@ interface Props {
     hideLoadingIndicator?: boolean;
     style?: any;
     resizeMode?: ResizeMode;
-    defaultSource?: number | ImageURISource | undefined;
+    defaultSource?: number | undefined;
 }
 
 interface State {
