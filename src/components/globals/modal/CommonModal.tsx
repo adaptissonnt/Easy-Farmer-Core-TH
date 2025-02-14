@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     },
     title: {
         fontSize: theme.fontSize.fontSizeHuge,
-        alignSelf: 'center',
+        textAlign: 'center',
         marginTop: theme.spacing.large,
         marginHorizontal: theme.spacing.large,
     },
