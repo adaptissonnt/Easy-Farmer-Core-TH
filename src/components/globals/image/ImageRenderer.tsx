@@ -1,5 +1,11 @@
 import React from 'react';
-import { ActivityIndicator, Image, StyleSheet, View } from 'react-native';
+import {
+    ActivityIndicator,
+    Image,
+    ImageURISource,
+    StyleSheet,
+    View,
+} from 'react-native';
 import FastImage, { type ResizeMode } from 'react-native-fast-image';
 import GeneratedImages from '../../../assets/GeneratedImages';
 
@@ -8,6 +14,7 @@ interface Props {
     hideLoadingIndicator?: boolean;
     style?: any;
     resizeMode?: ResizeMode;
+    defaultSource?: number | ImageURISource | undefined;
 }
 
 interface State {
@@ -23,6 +30,12 @@ export default class ImageRenderer extends React.PureComponent<Props, State> {
     }
 
     onLoad = () => {
+        this.setState({
+            loaded: true,
+        });
+    };
+
+    onError = () => {
         this.setState({
             loaded: true,
         });
@@ -52,6 +65,7 @@ export default class ImageRenderer extends React.PureComponent<Props, State> {
                         source={source}
                         style={[styles.image, style]}
                         onLoad={this.onLoad}
+                        onError={this.onError}
                     />
                 ) : (
                     <Image
