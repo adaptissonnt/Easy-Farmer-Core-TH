@@ -17,7 +17,11 @@ const TextPrimary = React.memo((props: IProps) => {
         ...rest
     } = props;
     return (
-        <Text style={[theme.textVariants[variant], { color }, style]} {...rest}>
+        <Text
+            style={[theme.textVariants[variant], { color }, style]}
+            allowFontScaling={false}
+            {...rest}
+        >
             {children}
         </Text>
     );
