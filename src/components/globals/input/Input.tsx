@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     adornmentContainer: {
         alignItems: 'center',
         justifyContent: 'center',
-        padding: theme.spacing.medium,
+        // padding: theme.spacing.medium,
     },
 });
 
