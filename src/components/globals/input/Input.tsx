@@ -19,6 +19,7 @@ export interface IProps extends TextInputProps {
     errorMessage?: string;
     disabledErrorIcon?: boolean;
     containerStyle?: StyleProp<ViewStyle>;
+    inputContainerStyle?: StyleProp<ViewStyle>;
     inputStyle?: StyleProp<TextStyle>;
     outlineStyle?: StyleProp<ViewStyle>;
     getRef?: (ref: RNInput | null) => void;
@@ -26,6 +27,7 @@ export interface IProps extends TextInputProps {
 
 const Input = React.memo((props: IProps) => {
     const {
+        inputContainerStyle,
         inputStyle,
         outlineStyle,
         containerStyle,
@@ -46,7 +48,7 @@ const Input = React.memo((props: IProps) => {
             <TextInput
                 mode={'outlined'}
                 underlineColorAndroid={'transparent'}
-                style={styles.inputContainer}
+                style={[styles.inputContainer, inputContainerStyle]}
                 contentStyle={[styles.input, inputStyle]}
                 outlineStyle={[styles.outlineContainer, outlineStyle]}
                 placeholderTextColor={colorPalettes.neutral['40']}
