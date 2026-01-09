@@ -1,14 +1,16 @@
+import { FasterImageView } from '@candlefinance/faster-image';
 import React from 'react';
-import { ActivityIndicator, Image, StyleSheet, View } from 'react-native';
-import FastImage, { type ResizeMode } from 'react-native-fast-image';
+import { Image, StyleSheet, View } from 'react-native';
 import GeneratedImages from '../../../assets/GeneratedImages';
 
 interface Props {
     source?: string | number;
     hideLoadingIndicator?: boolean;
     style?: any;
-    resizeMode?: ResizeMode;
-    defaultSource?: number | undefined;
+    resizeMode?: any;
+    testID?: string;
+    onLoad?: () => void;
+    onError?: () => void;
 }
 
 interface State {
@@ -27,39 +29,35 @@ export default class ImageRenderer extends React.PureComponent<Props, State> {
         this.setState({
             loaded: true,
         });
+        this.props.onLoad?.();
     };
 
     onError = () => {
         this.setState({
             loaded: true,
         });
+        this.props.onError?.();
     };
 
     renderImageWithPlaceholder = (source: any) => {
         const { style, hideLoadingIndicator, ...rest } = this.props;
-        const { loaded } = this.state;
 
         const isStaticSource = typeof source === 'number';
-
         return (
-            <View style={style}>
-                {!loaded && !hideLoadingIndicator && !isStaticSource ? (
-                    <View style={styles.backgroundLoading}>
-                        <ActivityIndicator
-                            animating
-                            size={'large'}
-                            color={'gray'}
-                        />
-                    </View>
-                ) : null}
+            <View style={[{ overflow: 'hidden' }, style]}>
                 {!isStaticSource ? (
-                    <FastImage
-                        resizeMode={'contain'}
+                    <FasterImageView
                         {...rest}
-                        source={source}
-                        style={[styles.image, style]}
-                        onLoad={this.onLoad}
+                        source={{
+                            url: source?.uri ?? '',
+                            resizeMode: rest.resizeMode ?? 'contain',
+                            cachePolicy: 'memoryAndDisc',
+                            showActivityIndicator:
+                                !hideLoadingIndicator || true,
+                        }}
+                        onSuccess={this.onLoad}
                         onError={this.onError}
+                        style={[styles.image]}
                     />
                 ) : (
                     <Image
@@ -80,13 +78,12 @@ export default class ImageRenderer extends React.PureComponent<Props, State> {
             if (typeof source === 'string' && source.startsWith('http')) {
                 _source = {
                     uri: source,
-                    priority: FastImage.priority.normal,
                 };
             } else {
                 _source = source;
             }
         } else {
-            _source = GeneratedImages.appicon;
+            _source = GeneratedImages.adaptive_app_icon;
         }
 
         return this.renderImageWithPlaceholder(_source);
@@ -95,11 +92,15 @@ export default class ImageRenderer extends React.PureComponent<Props, State> {
 
 const styles = StyleSheet.create({
     image: {
+        flex: 1,
         width: '100%',
-        height: '100%',
     },
     backgroundLoading: {
-        ...StyleSheet.absoluteFillObject,
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
         justifyContent: 'center',
         alignItems: 'center',
     },
